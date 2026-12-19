@@ -1,0 +1,401 @@
+/* ============================================
+   MICRO ANIMATIONS - WARUNG KOPERASI
+   ============================================ */
+
+/* ===== 1. BUTTON HOVER EFFECTS ===== */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Ripple effect saat klik */
+.btn.ripple {
+    animation: ripple 0.6s linear;
+}
+
+@keyframes ripple {
+    to {
+        box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+    }
+}
+
+/* ===== 2. CARD HOVER LIFT ===== */
+.stat, .panel, .prod, .order-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat:hover, .panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.prod:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== 3. LOADING SPINNER ===== */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e5e7eb;
+    border-top: 4px solid #1a73e8;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== 4. FADE IN ANIMATION ===== */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Stagger animation untuk multiple elements */
+.fade-in:nth-child(1) { animation-delay: 0.1s; }
+.fade-in:nth-child(2) { animation-delay: 0.2s; }
+.fade-in:nth-child(3) { animation-delay: 0.3s; }
+.fade-in:nth-child(4) { animation-delay: 0.4s; }
+.fade-in:nth-child(5) { animation-delay: 0.5s; }
+
+/* ===== 5. SLIDE IN FROM LEFT ===== */
+.slide-in-left {
+    animation: slideInLeft 0.5s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ===== 6. SLIDE IN FROM RIGHT ===== */
+.slide-in-right {
+    animation: slideInRight 0.5s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ===== 7. PULSE ANIMATION (untuk notifikasi) ===== */
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+    }
+}
+
+/* ===== 8. SHAKE ANIMATION (untuk error) ===== */
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* ===== 9. BOUNCE ANIMATION (untuk success) ===== */
+.bounce {
+    animation: bounce 0.6s;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ===== 10. FORM INPUT FOCUS EFFECT ===== */
+.field input, .form-group input, .search-box input {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.field input:focus, .form-group input:focus, .search-box input:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.1);
+    transform: translateY(-1px);
+}
+
+/* ===== 11. TABLE ROW HOVER ===== */
+tbody tr {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #f0f7ff;
+    transform: scale(1.01);
+}
+
+/* ===== 12. BADGE ANIMATION ===== */
+.badge, .stok-badge, .trx-pill {
+    transition: all 0.3s ease;
+}
+
+.badge:hover, .stok-badge:hover {
+    transform: scale(1.1);
+}
+
+/* ===== 13. ICON ROTATE ON HOVER ===== */
+.sidebar a .mi, .feature .check {
+    transition: transform 0.3s ease;
+}
+
+.sidebar a:hover .mi {
+    transform: rotate(360deg);
+}
+
+/* ===== 14. PROGRESS BAR ANIMATION ===== */
+.bar-fill, .pbar span {
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fillBar 1.5s ease-out;
+}
+
+@keyframes fillBar {
+    from {
+        width: 0;
+    }
+}
+
+/* ===== 15. MODAL OPEN ANIMATION ===== */
+.modal-bg.show .modal {
+    animation: modalOpen 0.3s ease-out;
+}
+
+@keyframes modalOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ===== 16. TOAST NOTIFICATION ===== */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: toastIn 0.4s ease-out;
+    z-index: 9999;
+}
+
+.toast.success { background: #16a34a; }
+.toast.error { background: #ef4444; }
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.toast.fade-out {
+    animation: toastOut 0.4s ease-in forwards;
+}
+
+@keyframes toastOut {
+    to {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+}
+
+/* ===== 17. SKELETON LOADING ===== */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: 8px;
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ===== 18. COUNTER ANIMATION ===== */
+.counter {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.counter.updated {
+    animation: counterPop 0.4s ease;
+}
+
+@keyframes counterPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* ===== 19. GLASSMORPHISM HOVER ===== */
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.glass:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== 20. GRADIENT BORDER ANIMATION ===== */
+.gradient-border {
+    position: relative;
+    background: #fff;
+    border-radius: 12px;
+}
+
+.gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 14px;
+    background: linear-gradient(45deg, #1a73e8, #0ea5e9, #22d3ee, #1a73e8);
+    background-size: 400% 400%;
+    z-index: -1;
+    animation: gradient-border 3s ease infinite;
+}
+
+@keyframes gradient-border {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* ===== 21. FLOATING ANIMATION ===== */
+.float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ===== 22. GLOW EFFECT ===== */
+.glow {
+    box-shadow: 0 0 20px rgba(26, 115, 232, 0.5);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 20px rgba(26, 115, 232, 0.5); }
+    to { box-shadow: 0 0 30px rgba(26, 115, 232, 0.8); }
+}
+
+/* ===== 23. TYPING EFFECT (untuk chatbot) ===== */
+.typing {
+    overflow: hidden;
+    border-right: 2px solid #1a73e8;
+    white-space: nowrap;
+    animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #1a73e8; }
+}
+
+/* ===== 24. SWIPE EFFECT (untuk mobile) ===== */
+.swipe {
+    transition: transform 0.3s ease;
+}
+
+.swipe:active {
+    transform: scale(0.98);
+}
+
+/* ===== 25. ZOOM ON HOVER (untuk gambar produk) ===== */
+.zoom-hover {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.zoom-hover img {
+    transition: transform 0.5s ease;
+}
+
+.zoom-hover:hover img {
+    transform: scale(1.1);
+}

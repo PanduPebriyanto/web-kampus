@@ -1,0 +1,124 @@
+/* ============================================
+   RESPONSIVE MOBILE (Untuk HP & Tablet)
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* 1. SIDEBAR: Sembunyikan, jadikan slide-in */
+    .sidebar {
+        position: fixed !important;
+        left: -260px !important; /* Sembunyikan di luar layar kiri */
+        top: 0 !important;
+        height: 100vh !important;
+        width: 250px !important;
+        z-index: 9999 !important;
+        transition: left 0.3s ease !important;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+        padding: 20px !important;
+    }
+    
+    /* Class ini ditambahkan via JS saat tombol menu diklik */
+    .sidebar.active {
+        left: 0 !important; /* Munculkan sidebar */
+    }
+
+    .sidebar h2 { 
+        font-size: 18px !important; 
+        margin-bottom: 15px !important; 
+    }
+    .admin-info { 
+        display: block !important; /* Tampilkan lagi di dalam slide */
+        margin-bottom: 15px !important;
+    }
+    .sidebar a { 
+        padding: 10px !important; 
+        font-size: 14px !important; 
+    }
+    .sidebar .section-title {
+        font-size: 11px !important;
+        margin-top: 15px !important;
+    }
+    
+    /* 2. CONTENT: Full width */
+    .content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 15px !important;
+    }
+    
+    /* 3. HEADER: Tambah tombol menu */
+    .header {
+        display: flex !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+    }
+    .header h1 { 
+        font-size: 20px !important; 
+        flex: 1;
+    }
+    /* Tombol hamburger (tambahkan di HTML) */
+    .menu-toggle {
+        display: block !important;
+        font-size: 24px;
+        cursor: pointer;
+        margin-right: 15px;
+        color: #0f172a;
+    }
+    
+    /* 4. WELCOME BANNER */
+    .welcome-banner { 
+        flex-direction: column !important; 
+        text-align: center !important;
+        padding: 20px 15px !important;
+    }
+    .welcome-banner .avatar,
+    .welcome-banner .avatar-img {
+        width: 70px !important;
+        height: 70px !important;
+        margin: 0 auto 10px !important;
+    }
+    
+    /* 5. STATS GRID: 2 Kolom */
+    .stats-grid { 
+        grid-template-columns: repeat(2, 1fr) !important; 
+        gap: 12px !important; 
+    }
+    .stat-card { 
+        padding: 15px !important; 
+    }
+    .stat-card .label { font-size: 11px !important; }
+    .stat-card .value { font-size: 18px !important; }
+    
+    /* 6. TABEL: Scroll Horizontal */
+    .panel table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+    th, td { 
+        padding: 10px 8px !important; 
+        font-size: 12px !important; 
+    }
+    .btn {
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+    }
+}
+
+/* Overlay gelap saat sidebar muncul */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 9998;
+}
+.sidebar-overlay.active { display: block; }
+
+/* HP kecil (di bawah 480px) */
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr !important; /* 1 kolom di HP kecil */
+    }
+    .header h1 { font-size: 18px !important; }
+}

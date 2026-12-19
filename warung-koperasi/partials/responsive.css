@@ -1,0 +1,65 @@
+/* ============================================
+   RESPONSIVE: HP (mobile) vs DESKTOP (PC/laptop)
+   HP  = app shell 520px di tengah (kayak aplikasi)
+   PC  = lebar penuh sampai 1200px
+   ============================================ */
+
+/* ===== BREAKPOINT DESKTOP (>= 1024px) ===== */
+@media (min-width: 1024px) {
+
+    /* App jadi LEBAR, bukan 520px lagi */
+    .app {
+        max-width: 1200px !important;
+        margin: 0 auto !important;
+        box-shadow: 0 0 60px rgba(0,0,0,0.12) !important;
+        border-radius: 0 !important;
+    }
+
+    /* Grid produk: 2 kolom -> 4 kolom */
+    .products {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 16px !important;
+    }
+
+    /* Kartu produk lebih besar */
+    .prod-img { height: 150px !important; font-size: 48px !important; }
+    .prod-body .nm { font-size: 14px !important; }
+    .prod-body .pr { font-size: 15px !important; }
+
+    /* Statistik admin: 6 kolom */
+    .stats-grid {
+        grid-template-columns: repeat(6, 1fr) !important;
+    }
+
+    /* Layout 2 kolom tetap 2, tapi lebih lega */
+    .grid-2 { gap: 24px !important; }
+
+    /* Topbar lebih besar */
+    .topbar { padding: 20px 24px !important; border-radius: 0 !important; }
+    .topbar h1 { font-size: 22px !important; }
+
+    /* Search bar lebih lebar */
+    .searchbar input { font-size: 14px !important; }
+
+    /* Bottom-nav: ikut lebar app, bukan 520px di tengah */
+    .bottom-nav {
+        width: 1200px !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        border-radius: 0 !important;
+    }
+
+    /* Konten admin (sidebar) tetap, tapi content lebih lega */
+    .content { padding: 30px 40px !important; }
+
+    /* Tabel lebih enak dibaca */
+    th, td { padding: 12px 14px !important; font-size: 13px !important; }
+}
+
+/* ===== BREAKPOINT TABLET/LAPTOP KECIL (768px - 1023px) ===== */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .app { max-width: 720px !important; }
+    .products { grid-template-columns: repeat(3, 1fr) !important; }
+    .bottom-nav { width: 720px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; }
+}
